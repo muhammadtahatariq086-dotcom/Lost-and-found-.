@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Lost & Found</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: #f8f9fa; color: #333; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 10%; background: #0077b6; color: white;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    nav h1 { font-size: 24px; font-weight: bold; }
+    nav ul {
+      list-style: none; display: flex; gap: 20px;
+    }
+    nav ul li a {
+      text-decoration: none; color: white; font-weight: 500; transition: 0.3s;
+    }
+    nav ul li a:hover { color: #ffd60a; }
+
+    /* Hamburger menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .hamburger div {
+      width: 25px; height: 3px; background: white;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      height: 85vh; display: flex; justify-content: center; align-items: center;
+      flex-direction: column; text-align: center; color: white; padding: 0 20px;
+    }
+    .hero h2 { font-size: 48px; font-weight: bold; margin-bottom: 15px; text-shadow: 2px 2px 6px rgba(0,0,0,0.5); }
+    .hero p { font-size: 18px; margin-bottom: 25px; text-shadow: 1px 1px 4px rgba(0,0,0,0.6); }
+    .hero button { padding: 12px 30px; margin: 8px; border: none; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; background: #ffd60a; color: #333; transition: 0.3s; }
+    .hero button:hover { background: #ffcd00; }
+
+    /* ===== SEARCH SECTION ===== */
+    .search-section {
+      max-width: 900px; margin: -50px auto 60px auto;
+      background: white; padding: 30px; border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1); text-align: center;
+    }
+    .search-section h3 { margin-bottom: 15px; font-size: 22px; }
+    .search-section input, .search-section select, .search-section button {
+      padding: 10px 15px; margin: 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;
+    }
+    .search-section button { background: #0077b6; color: white; border: none; cursor: pointer; }
+    .search-section button:hover { background: #005f8a; }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-it-works { text-align: center; padding: 60px 10%; background: #fff; }
+    .how-it-works h2 { margin-bottom: 30px; font-size: 28px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .step { background: #f1f1f1; padding: 25px; border-radius: 12px; }
+    .step h3 { margin-bottom: 10px; }
+
+    /* ===== CATEGORIES ===== */
+    .categories { padding: 60px 10%; text-align: center; }
+    .categories h2 { margin-bottom: 30px; }
+    .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+    .cat { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 20px; transition: 0.3s; cursor: pointer; }
+    .cat:hover { background: #0077b6; color: white; }
+
+    /* ===== RECENT ITEMS ===== */
+    .recent { padding: 60px 10%; background: #fff; }
+    .recent h2 { text-align: center; margin-bottom: 30px; }
+    .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .item { background: #f9f9f9; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .item img { width: 100%; border-radius: 8px; margin-bottom: 10px; }
+    .item h4 { margin-bottom: 5px; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { padding: 60px 10%; text-align: center; }
+    .testimonials h2 { margin-bottom: 30px; }
+    .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .quote { background: #0077b6; color: white; padding: 20px; border-radius: 12px; font-style: italic; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #222; color: #ddd; padding: 40px 10%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px;
+    }
+    footer h3 { margin-bottom: 15px; color: #fff; font-size: 18px; }
+    footer ul { list-style: none; }
+    footer ul li { margin: 8px 0; }
+    footer ul li a { text-decoration: none; color: #ddd; transition: 0.3s; }
+    footer ul li a:hover { color: #ffd60a; }
+    .footer-bottom { grid-column: 1 / -1; text-align: center; margin-top: 20px; border-top: 1px solid #444; padding-top: 15px; font-size: 14px; }
+    .socials a { margin-right: 12px; font-size: 20px; color: #ddd; text-decoration: none; transition: 0.3s; }
+    .socials a:hover { color: #ffd60a; }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav ul { display: none; flex-direction: column; gap: 10px; background: #0077b6; position: absolute; top: 60px; left: 0; width: 100%; text-align: center; }
+      nav ul.show { display: flex; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 480px) {
+      .hero h2 { font-size: 22px; }
+      .hero p { font-size: 14px; }
+      .hero button { padding: 10px 20px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>🌍 Lost & Found</h1>
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <ul id="nav-links">
+      <li><a href="index.html.html">Home</a></li>
+      <li><a href="report-lost.html.html">Report Lost</a></li>
+      <li><a href="report-found.html.html">Report Found</a></li>
+      <li><a href="contact.html.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Find What You Lost, Return What You Found</h2>
+    <p>A global community to reunite people with their belongings.</p>
+    <div>
+      <a href="report-lost.html.html"><button>Report Lost Item</button></a>
+      <a href="report-found.html.html"><button>Report Found Item</button></a>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-section">
+    <h3>🔍 Search Lost & Found Items</h3>
+    <input type="text" placeholder="Enter item name...">
+    <select>
+      <option>All Categories</option>
+      <option>Electronics</option>
+      <option>Jewelry</option>
+      <option>Documents</option>
+      <option>Pets</option>
+      <option>Bags</option>
+    </select>
+    <input type="text" placeholder="Enter location...">
+    <button>Search</button>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step"><h3>1. Report Lost</h3><p>Submit details of your lost item with description and location.</p></div>
+      <div class="step"><h3>2. Report Found</h3><p>Found something? Post it with details so the owner can claim it.</p></div>
+      <div class="step"><h3>3. Reconnect</h3><p>Safely reconnect and return items through our secure system.</p></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <h2>Popular Categories</h2>
+    <div class="category-grid">
+      <div class="cat">📱 Electronics</div>
+      <div class="cat">💍 Jewelry</div>
+      <div class="cat">📄 Documents</div>
+      <div class="cat">🐕 Pets</div>
+      <div class="cat">🎒 Bags</div>
+      <div class="cat">🚲 Vehicles</div>
+    </div>
+  </section>
+
+  <!-- RECENT ITEMS -->
+  <section class="recent">
+    <h2>Recent Lost & Found</h2>
+    <div class="items">
+      <div class="item"><img src="https://via.placeholder.com/300x200" alt=""><h4>Lost iPhone</h4><p>Lost in New York on Aug 10, 2025.</p></div>
+      <div class="item"><img src="https://via.placeholder.com/300x200" alt=""><h4>Found Wallet</h4><p>Found near London Underground.</p></div>
+      <div class="item"><img src="https://via.placeholder.com/300x200" alt=""><h4>Missing Dog</h4><p>Brown Labrador lost in Doha.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <h2>Success Stories</h2>
+    <div class="quotes">
+      <div class="quote">“I found my passport just before my flight thanks to this site!” – Sarah</div>
+      <div class="quote">“Someone returned my lost laptop within 2 days. Amazing platform.” – Ahmed</div>
+      <div class="quote">“Reunited with my pet dog! Forever grateful.” – Maria</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <h3>About Us</h3>
+      <p>Global Lost & Found is a worldwide platform connecting people to reunite with their belongings. Secure, reliable, and community-driven.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html.html">Home</a></li>
+        <li><a href="report-lost.html.html">Report Lost</a></li>
+        <li><a href="report-found.html.html">Report Found</a></li>
+        <li><a href="contact.html.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>Email: support@globallostfound.com</p>
+      <p>Phone: +1 (800) 123-4567</p>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <div class="socials">
+        <a href="#">🌐</a>
+        <a href="#">📘</a>
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Global Lost & Found | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>
